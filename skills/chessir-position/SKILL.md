@@ -1,6 +1,6 @@
 ---
 name: chessir-position
-description: Explain any chess position (FEN or PGN + ply) in plain language with who stands better, pawn structure and plans, verified top lines, <=40 cp competitive alternatives, and real rating-calibrated move frequencies. Use when a user asks "who is better here", "explain this position", "what should I play", or shares a FEN.
+description: Explain any chess position (FEN or PGN + ply) in plain language with who stands better, pawn structure and plans, verified top lines, competitive alternatives within 40 cp, and real rating-calibrated move frequencies. Use when a user asks "who is better here", "explain this position", "what should I play", or shares a FEN. Use the interactive practice mode when the player asks to be quizzed or coached through a position without spoilers.
 ---
 
 # Understand Any Chess Position
@@ -19,6 +19,20 @@ Give a clear, grounded, rating-aware explanation of any position and let the pla
    - **What your rating band actually plays:** Compare top human moves (`cohortGames`, percentages) and highlight any high-frequency blunder (`>= 100 cp` loss).
 3. **Offer interactive play-out:**
    - Call `present_drill` (or `stage_live_board` if a live `chessir.app` tab is connected) so the user can try candidate moves on a real board.
+
+
+## Interactive practice
+
+Use this mode when the player asks to work through the position themselves. Answer direct requests for an assessment or best move using the workflow above.
+
+1. Confirm whose turn it is and show the position. Prefer a live board staged without arrows or hints. In text, describe the pieces and relevant squares or include the board when it helps. The player can answer in plain language.
+2. Ask the player to identify one threat, choose a candidate move, or predict the opponent’s strongest reply. Ask one question per turn and wait for their answer.
+3. Check their move and reasoning against the position. Accept verified competitive alternatives. When they are stuck, point to a piece or tactical relationship and let them try again. Reveal the move and explanation when the player asks, or after a couple of attempts if they want to move on.
+4. Check transfer in a different position. Change a defender or pawn structure, or return to an earlier idea later in the session. Mark it as independent practice only after the player applies it correctly without a hint. Offer to queue a review drill if they want spaced practice.
+
+Keep the assessment and answer out of the initial board note, arrows, and public drill links. When engine coverage is missing, assess legality and explain the known tactical facts. A cohort’s favorite move can illustrate what the player is likely to face.
+
+The guided-question approach draws on [Jane Street’s Socratic Tutor](https://github.com/janestreet/agent_skills/blob/master/socratic-tutor/SKILL.md).
 
 ## Strict Verification Rules
 

@@ -1,0 +1,38 @@
+{
+  "name": "chessir",
+  "owner": {
+    "name": "Chessir",
+    "email": "support@chessir.app",
+    "url": "https://chessir.app"
+  },
+  "metadata": {
+    "description": "Official Chessir MCP plugin and 13 chess skills for players, coaches, parents, and creators.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "chessir",
+      "source": "./",
+      "description": "Verified chess opening intelligence, game analysis, opponent scouting, creator drills, and closed-loop FSRS training powered by Chessir's 407,680-position Lichess human corpus and Stockfish verifier.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Chessir",
+        "email": "support@chessir.app",
+        "url": "https://chessir.app"
+      },
+      "homepage": "https://chessir.app/skills",
+      "repository": "https://github.com/shaanchanchani/chessir-plugin",
+      "license": "MIT",
+      "keywords": [
+        "chess",
+        "openings",
+        "stockfish",
+        "fsrs",
+        "spaced-repetition",
+        "game-review",
+        "opponent-prep",
+        "mcp"
+      ]
+    }
+  ]
+}

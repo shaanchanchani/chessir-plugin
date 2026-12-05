@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "chessir": {
+      "type": "http",
+      "url": "https://chessir.app/mcp"
+    }
+  }
+}

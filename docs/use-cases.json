@@ -1,0 +1,306 @@
+[
+  {
+    "id": "UC-01",
+    "slug": "review-your-last-game",
+    "title": "Review your last game",
+    "tagline": "You just lost a game and want to know where you left book, where it turned, and what to drill so it never happens again.",
+    "personas": ["player"],
+    "goals": ["understand", "get_better"],
+    "estimatedTime": "1-2 min",
+    "hosts": "all",
+    "skill": "chessir-game-review",
+    "mcpTools": ["fetch_games", "analyze_game", "query_opening_truth", "queue_drills", "present_drill"],
+    "samplePrompt": "Review my last game on Chess.com (username <handle>), show where I left book vs. players my rating, and queue my worst 2 moments into Chessir FSRS.",
+    "exampleCard": {
+      "headline": "4...Nxe5? -> 6.Nb5! missed",
+      "badge": "Understand",
+      "caption": "Book departure on move 5 explained at your rating band, plus 2 FSRS drills queued."
+    },
+    "chessirEdge": "Cites exact empirical frequencies at your speed and rating band from 407,680 Lichess positions and saves fixes straight to your mobile FSRS queue."
+  },
+  {
+    "id": "UC-02",
+    "slug": "understand-any-position",
+    "title": "Understand any position",
+    "tagline": "You are stuck on a position and want a plain-English breakdown: who is better, competitive moves, and what players your rating actually play.",
+    "personas": ["player", "coach"],
+    "goals": ["understand"],
+    "estimatedTime": "30 sec",
+    "hosts": "all",
+    "skill": "chessir-position",
+    "mcpTools": ["query_opening_truth", "present_drill", "stage_live_board"],
+    "samplePrompt": "Explain this FEN in plain language: who stands better, the top plans, every <=40 cp alternative, and let me play it out.",
+    "exampleCard": {
+      "headline": "6.Be3 vs 6.Bg5 (+0.32)",
+      "badge": "Understand",
+      "caption": "2 sound moves within 20 cp; 64% of 1400s walk into ...d5?"
+    },
+    "chessirEdge": "Zero hallucinated lines via D1 Stockfish verification, surfaces <=40 cp competitive alternatives, and opens an inline board widget for $0."
+  },
+  {
+    "id": "UC-03",
+    "slug": "find-the-mistakes-you-keep-making",
+    "title": "Find the mistakes you keep making",
+    "tagline": "Your rating stalled and you want to uncover the recurring opening leaks, habit clashes, and fast losses across your recent games.",
+    "personas": ["player"],
+    "goals": ["get_better"],
+    "estimatedTime": "1-2 min",
+    "hosts": "all",
+    "skill": "chessir-patterns",
+    "mcpTools": ["inspect_student", "analyze_player_patterns", "query_opening_truth", "queue_drills"],
+    "samplePrompt": "Analyze my last 50 Chess.com/Lichess games plus my Chessir FSRS history, group my top 3 recurring leaks, and build a 5-drill repair deck.",
+    "exampleCard": {
+      "headline": "11 early f7/e5 leaks across 50 games",
+      "badge": "Get better",
+      "caption": "3 recurring patterns grouped with exact win-rate drop and 5 FSRS drills ready."
+    },
+    "chessirEdge": "Combines your synced Chessir FSRS mistake telemetry with your live online archive and pushes repairs straight into your daily loop."
+  },
+  {
+    "id": "UC-04",
+    "slug": "learn-your-opening-lines",
+    "title": "Learn your opening lines by heart",
+    "tagline": "Paste a PGN, Lichess study, or opening idea and drill it with cohort-weighted opponent replies and FSRS spaced repetition.",
+    "personas": ["player"],
+    "goals": ["get_better"],
+    "estimatedTime": "1 min",
+    "hosts": "all",
+    "skill": "chessir-opening-drill",
+    "mcpTools": ["upsert_study", "queue_drills", "present_drill", "stage_live_board"],
+    "samplePrompt": "Verify this Jobava London PGN, save it as a Chessir study with cohort replies at 1400-1600 Blitz, and start drilling.",
+    "exampleCard": {
+      "headline": "Jobava London · 4 chapters",
+      "badge": "Get better",
+      "caption": "Verified <=50 cp lines synced to FSRS across chat and iPhone."
+    },
+    "chessirEdge": "Persists directly to your cloud D1 account with strict or empirical cohort replies—never trapped in a disposable local file."
+  },
+  {
+    "id": "UC-05",
+    "slug": "prep-for-your-opponent",
+    "title": "Prep for tomorrow's opponent",
+    "tagline": "Know who you play next and get a verified sparring repertoire targeting the exact traps they actually fall for.",
+    "personas": ["player", "coach"],
+    "goals": ["prepare"],
+    "estimatedTime": "1-2 min",
+    "hosts": "all",
+    "skill": "chessir-opponent-prep",
+    "mcpTools": ["fetch_games", "scout_opponent", "query_opening_truth", "upsert_study", "queue_drills"],
+    "samplePrompt": "Scout <username> on Lichess, find their worst opening score and any cached trap leaks, and create a Spar vs. Opponent study.",
+    "exampleCard": {
+      "headline": "41/47 games: Caro-Kann · 3 trap leaks",
+      "badge": "Prepare",
+      "caption": "Targets their 38% score line with a 1-click sparring study."
+    },
+    "chessirEdge": "Cross-references the opponent's actual archive directly against D1 Stockfish trap tables and turns it into a live sparring deck."
+  },
+  {
+    "id": "UC-06",
+    "slug": "help-your-child-after-a-game",
+    "title": "Help your child after a game",
+    "tagline": "Your child played a game and you want an encouraging, jargon-free recap plus one fun board puzzle to try together.",
+    "personas": ["parent"],
+    "goals": ["understand"],
+    "estimatedTime": "1-2 min",
+    "hosts": "all",
+    "skill": "chessir-parent-recap",
+    "mcpTools": ["fetch_games", "analyze_game", "query_opening_truth", "queue_drills"],
+    "samplePrompt": "Explain my child's game in plain, encouraging English with zero chess jargon, and make 1 fun interactive /try puzzle link.",
+    "exampleCard": {
+      "headline": "One neat fork, one missed check",
+      "badge": "Understand",
+      "caption": "Zero centipawns, plain story, plus a 1-tap phone puzzle link."
+    },
+    "chessirEdge": "Generates a real playable /try link that works on any iPad or phone alongside a warm, non-technical explanation."
+  },
+  {
+    "id": "UC-07",
+    "slug": "find-positions-in-peer-and-master-games",
+    "title": "Find traps and lines at your exact rating",
+    "tagline": "See how 600 to 2500+ players and masters actually respond in any structure before committing to an opening.",
+    "personas": ["player", "coach"],
+    "goals": ["get_better", "prepare"],
+    "estimatedTime": "30 sec",
+    "hosts": "all",
+    "skill": "chessir-trap-finder",
+    "mcpTools": ["query_opening_truth", "run_chessir_program"],
+    "samplePrompt": "Check which Black replies after 1.e4 e5 2.Nf3 Nc6 3.Bc4 score best in 1400-1600 Blitz while staying within <=40 cp.",
+    "exampleCard": {
+      "headline": "6.Nb5! · +452 cp · 66.5% blunder",
+      "badge": "Get better",
+      "caption": "Empirical win rates across 407,680 Lichess positions by speed and Elo."
+    },
+    "chessirEdge": "Unlike master-only databases, Chessir segments 5.55B+ games by exact rating bracket and time control."
+  },
+  {
+    "id": "UC-08",
+    "slug": "give-homework-between-lessons",
+    "title": "Set homework between lessons",
+    "tagline": "Turn lesson positions into both an interactive /try drill pack and a clean printable worksheet with an answer key.",
+    "personas": ["coach"],
+    "goals": ["teach"],
+    "estimatedTime": "1 min",
+    "hosts": "all",
+    "skill": "chessir-homework",
+    "mcpTools": ["query_opening_truth", "queue_drills", "create_homework_pack"],
+    "samplePrompt": "Verify these 4 positions and create a homework pack with /try links plus a printable PDF/HTML worksheet and answer key.",
+    "exampleCard": {
+      "headline": "4 drills + printable answer key",
+      "badge": "Teach",
+      "caption": "Interactive phone drills plus clean print-ready board diagrams."
+    },
+    "chessirEdge": "Delivers both printable PDF/HTML worksheets AND tracked /try + FSRS drills so you know if the student finished them."
+  },
+  {
+    "id": "UC-09",
+    "slug": "prepare-your-next-lesson",
+    "title": "Prepare your next lesson",
+    "tagline": "Your student played since last week—pull their games and FSRS struggle points into 3 teaching moments and a lesson study.",
+    "personas": ["coach"],
+    "goals": ["teach"],
+    "estimatedTime": "2 min",
+    "hosts": "all",
+    "skill": "chessir-coach-lesson",
+    "mcpTools": ["inspect_student", "fetch_games", "analyze_player_patterns", "upsert_study", "stage_live_board"],
+    "samplePrompt": "Prepare my next lesson for student <profile/username>: summarize non-wins, pick 3 key moments, and stage the first board.",
+    "exampleCard": {
+      "headline": "4/12 losses in <20 moves · 3 moments",
+      "badge": "Teach",
+      "caption": "Lesson study saved + top board staged directly to live session."
+    },
+    "chessirEdge": "Runs directly in chat or coding agents, combines online games with FSRS telemetry, and can stage the live board via WebSocket."
+  },
+  {
+    "id": "UC-10",
+    "slug": "annotate-a-game-for-your-video",
+    "title": "Annotate a game for your video",
+    "tagline": "Get an annotated Lichess-ready PGN, 3-5 camera talking points backed by real peer blunder stats, /cast setup, and a /try viewer drill.",
+    "personas": ["creator"],
+    "goals": ["create"],
+    "estimatedTime": "1-2 min",
+    "hosts": "all",
+    "skill": "chessir-creator-video",
+    "mcpTools": ["fetch_games", "analyze_game", "query_opening_truth", "build_creator_brief", "queue_drills"],
+    "samplePrompt": "Turn this game/opening into a Creator Brief for my video (ref=<creator>): annotated PGN, 4 peer-stat talking points, /cast URL, and /try viewer drill.",
+    "exampleCard": {
+      "headline": "66.5% miss 6.Nb5! · /try CTA ready",
+      "badge": "Create",
+      "caption": "Annotated PGN + 4 talking points + viewer drill routing back to your link."
+    },
+    "chessirEdge": "Gives viewers a playable /try drill with your Creator CTA end-card and gives you a frameless 9:16/16:9 /cast recording HUD."
+  },
+  {
+    "id": "UC-11",
+    "slug": "review-a-tournament",
+    "title": "Review a full tournament at once",
+    "tagline": "Drop in a multi-round tournament PGN to get crosstable stats, color splits, turning points, and a multi-chapter cloud study.",
+    "personas": ["coach", "player"],
+    "goals": ["teach", "understand"],
+    "estimatedTime": "2-3 min",
+    "hosts": "coding_agent",
+    "skill": "chessir-tournament-review",
+    "mcpTools": ["query_opening_truth", "upsert_study", "queue_drills"],
+    "samplePrompt": "Summarize my 5-round tournament PGN, check every opening departure against Chessir, and save a multi-chapter review study.",
+    "exampleCard": {
+      "headline": "3.5/5 · White 2.5/3 vs Black 1/2",
+      "badge": "Teach",
+      "caption": "Round-by-round breakdown + verified study ready to replay."
+    },
+    "chessirEdge": "Zero-dependency Python 3.9+ parser crunches large local PGNs for $0, then syncs verified key moments into Chessir."
+  },
+  {
+    "id": "UC-12",
+    "slug": "compile-trap-repertoire-in-one-turn",
+    "title": "Compile a trap repertoire in 1 turn",
+    "tagline": "Use Code Mode to search 250 positions against D1 Stockfish and Lichess cohorts and compile a complete repertoire in one shot.",
+    "personas": ["player", "creator"],
+    "goals": ["prepare", "get_better"],
+    "estimatedTime": "20 sec",
+    "hosts": "all",
+    "skill": "chessir-repertoire",
+    "mcpTools": ["run_chessir_program", "upsert_study", "queue_drills", "present_drill"],
+    "samplePrompt": "Run a Chessir Code Mode program to compile a 6-chapter Black repertoire vs 1.e4 for 1400-1600 Blitz (<=40 cp self-loss, >=100 cp trap mass).",
+    "exampleCard": {
+      "headline": "212 nodes scanned in 1 turn · 6 chapters",
+      "badge": "Prepare",
+      "caption": "Verified soundness <=40 cp with high-bleed cohort replies queued."
+    },
+    "chessirEdge": "Exclusive server-side Code Mode sandbox traverses hundreds of verified D1 nodes in ~40 ms inside any chat host."
+  },
+  {
+    "id": "UC-13",
+    "slug": "weekly-student-leak-monitor",
+    "title": "Run weekly student progress & leak checks",
+    "tagline": "Check which students played this week, whether old opening leaks returned, and stage the exact opening board for lesson #1.",
+    "personas": ["coach"],
+    "goals": ["teach"],
+    "estimatedTime": "1 min",
+    "hosts": "all",
+    "skill": "chessir-coach-monitor",
+    "mcpTools": ["inspect_student", "fetch_games", "analyze_player_patterns", "stage_live_board"],
+    "samplePrompt": "Run my weekly check across my Chessir profile and recent Lichess games: report FSRS retention, recurring leaks, and stage the first board.",
+    "exampleCard": {
+      "headline": "14/18 due cleared · 1 recurring leak",
+      "badge": "Teach",
+      "caption": "Backed by persistent Coach Durable Object leak tracking."
+    },
+    "chessirEdge": "Stateful per-account Coach Durable Object tracks leaks across web, iOS PWA, and every MCP chat session."
+  },
+  {
+    "id": "UC-14",
+    "slug": "live-board-co-pilot",
+    "title": "Drive your live Chessir board from chat",
+    "tagline": "Pair your chat assistant with your open chessir.app browser tab to draw arrows, load studies, and coach moves in real time.",
+    "personas": ["player", "coach"],
+    "goals": ["understand", "teach"],
+    "estimatedTime": "Live",
+    "hosts": "all",
+    "skill": "chessir-opening-drill",
+    "mcpTools": ["stage_live_board", "query_opening_truth"],
+    "samplePrompt": "Stage the Italian 6...Bb6 position on my live Chessir board with arrows showing the pin and a 1-sentence coaching tip.",
+    "exampleCard": {
+      "headline": "WebSocket + WebMCP synced",
+      "badge": "Understand",
+      "caption": "60 fps local Stockfish 19 WASM board controlled directly from chat."
+    },
+    "chessirEdge": "Exclusive W3C WebMCP + Coach DO WebSocket sync keeps local audio, haptics, and WASM engine native while the agent coaches."
+  },
+  {
+    "id": "UC-15",
+    "slug": "creator-viewer-funnel-drill",
+    "title": "Launch a playable viewer drill from any stream or video",
+    "tagline": "Record with the frameless /cast HUD and drop a /try viewer drill link that ends with a CTA back to your channel or course.",
+    "personas": ["creator"],
+    "goals": ["create"],
+    "estimatedTime": "45 sec",
+    "hosts": "all",
+    "skill": "chessir-creator-video",
+    "mcpTools": ["build_creator_brief", "queue_drills", "query_opening_truth"],
+    "samplePrompt": "Create a playable /try drill for 1.e4 d5 2.exd5 Qxd5 3.Nc3 Qa5 4.d4 Nf6 5.Nf3 Nc6 6.Bb5 Bg4 7.h3 Bh5 8.g4 with ref=<creator>.",
+    "exampleCard": {
+      "headline": "/cast 9:16 + /try?ref=creator",
+      "badge": "Create",
+      "caption": "Zero-login viewer drill ending with your custom CTA card."
+    },
+    "chessirEdge": "Turns passive viewers into interactive players without competing against your courses or matchmaking platforms."
+  },
+  {
+    "id": "UC-16",
+    "slug": "search-ideas-in-pgn-collection",
+    "title": "Find tactical & structural ideas in your game collection",
+    "tagline": "Scan local PGN archives for fast collapses, time-trouble blunders, sacrifices, or repeated opening structures and export an annotated study.",
+    "personas": ["coach", "player"],
+    "goals": ["teach", "get_better"],
+    "estimatedTime": "1-2 min",
+    "hosts": "coding_agent",
+    "skill": "chessir-patterns",
+    "mcpTools": ["query_opening_truth", "upsert_study", "queue_drills"],
+    "samplePrompt": "Scan my local games.pgn for short losses under 20 moves and time-trouble collapses, verify the critical positions, and build a study.",
+    "exampleCard": {
+      "headline": "8 critical moments across 120 games",
+      "badge": "Teach",
+      "caption": "Scanned locally for $0 with Python 3.9+ and verified on Chessir."
+    },
+    "chessirEdge": "Zero embedding API fees—pure-stdlib local PGN indexing pairs with Chessir's D1 verification and FSRS sync."
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "name": "chessir",
+  "displayName": "Chessir",
+  "version": "1.0.0",
+  "description": "Verified chess opening intelligence, game analysis, opponent scouting, creator drills, and closed-loop FSRS training powered by Chessir's 407,680-position Lichess human corpus and Stockfish verifier.",
+  "author": {
+    "name": "Chessir",
+    "email": "support@chessir.app",
+    "url": "https://chessir.app"
+  },
+  "homepage": "https://chessir.app/skills",
+  "privacyPolicyUrl": "https://chessir.app/privacy",
+  "repository": "https://github.com/shaanchanchani/chessir-plugin",
+  "license": "MIT",
+  "keywords": [
+    "chess",
+    "openings",
+    "stockfish",
+    "fsrs",
+    "spaced-repetition",
+    "game-review",
+    "opponent-prep",
+    "mcp"
+  ]
+}

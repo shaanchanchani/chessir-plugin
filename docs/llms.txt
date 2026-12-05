@@ -1,0 +1,60 @@
+# Chessir
+
+> Chessir (`https://chessir.app`) is an empirical chess opening trainer, repertoire compiler, and closed-loop FSRS study platform backed by 407,680 indexed Lichess human opening positions, Stockfish 19 evaluations, and a Streamable HTTP MCP server with OAuth 2.1 (`https://chessir.app/mcp`).
+
+Setting Chessir up for a user in Claude, ChatGPT, Codex, Cursor, Gemini CLI, or Antigravity? Follow https://chessir.app/setup.md for one-minute installation of the remote MCP connector, the `chessir-plugin` skills, and optional zero-dependency Python 3.9+ local PGN helpers.
+
+## Remote MCP Endpoint & Auth
+
+- **Streamable HTTP MCP URL:** `https://chessir.app/mcp`
+- **OAuth 2.1 Protected Resource Metadata:** `https://chessir.app/.well-known/oauth-protected-resource`
+- **OAuth 2.1 Authorization Server Metadata:** `https://chessir.app/.well-known/oauth-authorization-server`
+- **Scopes:** `chessir:read`, `chessir:study:write`, `chessir:drill:run`, `chessir:coach`
+- **Plugin repository (MIT):** `https://github.com/shaanchanchani/chessir-plugin`
+- **Plugin archive:** `https://chessir.app/plugin/chessir.zip`
+
+## MCP Tools (Live on `feat/agent-surface`)
+
+- **`inspect_student`** (`chessir:read`): Inspect the user's training profiles, FSRS due/mastered card counts, recent `move_graded` mistakes, cloud studies, and queued drills.
+- **`query_opening_truth`** (`chessir:read`): Query D1 Stockfish 19 evaluations, competitive alternatives (`<= 40 cp`), empirical Lichess human cohort move distributions (by speed and rating band), and `>= 100 cp` opponent trap/blunder rates.
+- **`upsert_study`** (`chessir:study:write`): Verify every line with `chess-rules` + D1 Stockfish soundness (`<= 50 cp` self-loss) and save a multi-chapter interactive study (`replyMode: "strict" | "cohort"`) to the user's cloud profile.
+- **`queue_drills`** (`chessir:study:write`): Verify and enqueue 1–25 drills into the student's FSRS/agent drill queue, returning `/try` playable drill links.
+- **`present_drill`** (`chessir:drill:run`): Render the top due drill (or a target `drillId`) inline using the SEP-1865 MCP App widget (`ui://chessir/drill.html`).
+- **`run_chessir_program`** (`chessir:read`, or `chessir:study:write` when `commit: true`): Execute a zero-`eval` Code Mode repertoire search/compile/drill program (declarative JSON `plan` or sandboxed Dynamic Worker isolate) against `chessir://sdk/types.d.ts` budgets (`steps <= 64`, `nodesVisited <= 250`, `depth <= 12`, `chapters <= 12`, `maxSelfLossCp <= 60`).
+- **`stage_live_board`** (`chessir:coach`): Stage a verified position, move sequence, study/drill, board arrows, highlights, or coach note onto the student's live connected `chessir.app` tab via `ChessirCoachAgent` WebSocket.
+- **App-only UI tools** (`visibility: ["app"]`): `grade_drill_move` (instant move validation + empirical cohort reply inside `ui://chessir/drill.html`) and `save_drill_to_fsrs`.
+
+### Planned MCP Extensions (Slice 5)
+
+- `fetch_games`, `scout_opponent`, `analyze_game`, `analyze_player_patterns`, `build_creator_brief`, and `create_homework_pack` (see `docs/rfc-slices-5-6.md`). Until Slice 5 ships, coding agents use the zero-dependency Python 3.9+ scripts bundled in `chessir-plugin`.
+
+## MCP Resources & Prompts
+
+- **MCP App Board Widget:** `ui://chessir/drill.html` (`text/html;profile=mcp-app`)
+- **Code Mode SDK Types:** `chessir://sdk/types.d.ts` (`text/plain; charset=utf-8`)
+- **Prompt:** `build_trap_repertoire` (`profileId?`, `openingGoal?`)
+
+## Skills (`skills/`)
+
+- [chessir-repertoire](https://chessir.app/skills#chessir-repertoire): Compile a rating-calibrated White or Black trap & soundness repertoire in one Code Mode turn.
+- [chessir-opening-drill](https://chessir.app/skills#chessir-opening-drill): Turn any PGN, Lichess study, or opening line into verified cloud FSRS drills + `/try` link.
+- [chessir-position](https://chessir.app/skills#chessir-position): Explain any FEN or PGN position in plain words with plans, `<= 40 cp` alternatives, and peer rates.
+- [chessir-trap-finder](https://chessir.app/skills#chessir-trap-finder): Surface practical, engine-sound traps (`<= 50 cp` self-loss, `>= 100 cp` opponent blunder mass) by rating band.
+- [chessir-game-review](https://chessir.app/skills#chessir-game-review): Review a finished game, pinpoint first book departure and turning points, and queue FSRS repair drills.
+- [chessir-opponent-prep](https://chessir.app/skills#chessir-opponent-prep): Scout a Chess.com/Lichess opponent's openings and trap leaks, then build a "Spar vs. Opponent" study.
+- [chessir-patterns](https://chessir.app/skills#chessir-patterns): Find recurring mistakes across recent games + D1 history and build a targeted repair queue.
+- [chessir-parent-recap](https://chessir.app/skills#chessir-parent-recap): Explain a child's game warmly in jargon-free plain English with one fun interactive `/try` drill.
+- [chessir-coach-lesson](https://chessir.app/skills#chessir-coach-lesson): Prepare a student's next coaching lesson with 3 key moments, a cloud study, and homework.
+- [chessir-coach-monitor](https://chessir.app/skills#chessir-coach-monitor): Run weekly progress and leak checks across students and stage the opening lesson board.
+- [chessir-homework](https://chessir.app/skills#chessir-homework): Generate interactive `/try` homework packs plus a printable HTML/PDF worksheet with answer key.
+- [chessir-creator-video](https://chessir.app/skills#chessir-creator-video): Produce an annotated Lichess PGN, 3–5 peer-backed talking points, `/cast` studio link, and `/try` viewer drill.
+- [chessir-tournament-review](https://chessir.app/skills#chessir-tournament-review): Summarize a multi-round tournament PGN into round-by-round insights and a cloud study.
+
+## Web Surfaces
+
+- **App & Daily FSRS Trainer:** `https://chessir.app/`
+- **Playable Shared Drills:** `https://chessir.app/try`
+- **Creator Broadcast / Recording View:** `https://chessir.app/cast`
+- **Opening Explorer & Empirical Corpus:** `https://chessir.app/opening-stats` and `https://chessir.app/openings`
+- **Use-Case Directory:** `https://chessir.app/use-cases`
+- **Legal:** `https://chessir.app/privacy` · `https://chessir.app/terms`

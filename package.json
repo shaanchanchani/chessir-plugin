@@ -1,0 +1,21 @@
+{
+  "name": "chessir-plugin",
+  "version": "1.0.0",
+  "description": "Public MIT Claude/MCP plugin, 13 chess skills, pure-Python helpers, and agent discovery docs for Chessir (https://chessir.app).",
+  "type": "module",
+  "license": "MIT",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shaanchanchani/chessir-plugin.git"
+  },
+  "homepage": "https://chessir.app/skills",
+  "scripts": {
+    "validate": "node scripts/validate-plugin.mjs",
+    "package": "node scripts/package-zip.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
